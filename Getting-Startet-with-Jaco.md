@@ -2,7 +2,7 @@ The Below is not tested with the jaco arm yet. This will happen thuesday i hope.
 
 What is accomplished so far:
 
-You should have installed the drivers and maybe the firmware:
+You should have installed the drivers and maybe the firmware: If that is not the case start [HERE](https://github.com/8ware/KP-GDV/wiki/Install-Jaco-Arm)
 
 What we need to do that:
 
@@ -28,4 +28,24 @@ For the Linux Users: I see makefiles in the libusb files, It would be nice if so
 
 In your Visual studio Project you will have to make that .lib file a dependency. Right click your project -> Properties -> Linker -> Input -> Additional Dependencies and add the libusb-1.0.lib . using the .dll didn't work for me.
 
-The Linux Users should know how to do the equivalent to tell their compiler what is needed. I Guess it is something with a Make File.
+The Linux Users should know how to do the equivalent / to tell their compiler what is needed. I Guess it is something with a Make File.
+
+To test if that worked so far create a new Project or use anything you have already.
+
+#include "stdafx.h"
+#include "libkindrv\kindrv.h"
+
+int _tmain(int argc, _TCHAR* argv[])
+{
+	//KinDrv::init_usb();
+	try{
+	KinDrv::JacoArm* arm = new KinDrv::JacoArm();
+	}
+	catch (KinDrv::KinDrvException e){
+		std::cout << e.what() << std::endl;
+		return 0;
+	}
+	std::cout << "Arm found!" << std::endl;
+
+	return 0;
+}
