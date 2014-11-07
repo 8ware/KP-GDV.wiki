@@ -1,4 +1,4 @@
-The Below is not tested with the jaco arm yet. This will happen thuesday i hope.
+The below is not tested with the jaco arm yet. This will happen thuesday i hope.
 
 What is accomplished so far:
 
