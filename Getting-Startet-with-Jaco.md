@@ -2,7 +2,7 @@ The Below is not tested with the jaco arm yet. This will happen thuesday i hope.
 
 What is accomplished so far:
 
-_use the kindrv to connect to the arm
+You should have installed the drivers and maybe the firmware:
 
 What we need to do that:
 
