@@ -32,20 +32,20 @@ The Linux Users should know how to do the equivalent / to tell their compiler wh
 
 To test if that worked so far create a new Project or use anything you have already.
 
-#include "stdafx.h"
-#include "libkindrv\kindrv.h"
+     #include "stdafx.h"
+     #include "libkindrv\kindrv.h"
 
-int _tmain(int argc, _TCHAR* argv[])
-{
-	//KinDrv::init_usb();
-	try{
-	KinDrv::JacoArm* arm = new KinDrv::JacoArm();
-	}
-	catch (KinDrv::KinDrvException e){
-		std::cout << e.what() << std::endl;
-		return 0;
-	}
-	std::cout << "Arm found!" << std::endl;
+     int _tmain(int argc, _TCHAR* argv[])
+     {
+	     //KinDrv::init_usb();
+	     try{
+	     KinDrv::JacoArm* arm = new KinDrv::JacoArm();
+	     }
+	     catch (KinDrv::KinDrvException e){
+		     std::cout << e.what() << std::endl;
+		     return 0;
+	     }
+	     std::cout << "Arm found!" << std::endl;
 
-	return 0;
-}
+	     return 0;
+     }
