@@ -4,6 +4,10 @@ What is accomplished so far:
 
 You should have installed the drivers and maybe the firmware: If that is not the case start [HERE](https://github.com/8ware/KP-GDV/wiki/Install-Jaco-Arm)
 
+Now you should be able to use Jacosoft to connect to the arm and use the software to make it move a little.
+
+NEXT is to make our own software connect to the arm.
+
 What we need to do that:
 
 kindrv has two mayor dependencies, both are available for linux and windows
