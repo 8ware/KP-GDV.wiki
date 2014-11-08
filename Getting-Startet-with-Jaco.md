@@ -54,6 +54,6 @@ To test if that worked so far create a new Project or use anything you have alre
 	     return 0;
      }
 
-Use the code above and add anything that pops errors to the project. First of all you will need the kindrv, which I forgot to mention earlier. In the Jaco_Resources Folder which was provided here[HERE](https://cloudstore.zih.tu-dresden.de/public.php?service=files&t=3ad0ae227d101c32d7c0afd6718cedc9) in Jaco_Resources\GetMyApple is a folder libkindrv. Copy the whole folder to your Project folder. In Visual Studio I had to add kindrv.h and .cpp and exception.h and .hpp in order to get this to work.
+Use the code above and add anything that pops errors to the project. First of all you will need the kindrv, which I forgot to mention earlier. In the Jaco_Resources Folder which was provided [HERE](https://cloudstore.zih.tu-dresden.de/public.php?service=files&t=3ad0ae227d101c32d7c0afd6718cedc9) in Jaco_Resources\GetMyApple is a folder libkindrv. Copy the whole folder to your Project folder. In Visual Studio I had to add kindrv.h and .cpp and exception.h and .hpp in order to get this to work.
 
 Now after all of that the arm should be found and connected... however it is not confirmed via a test yet.
