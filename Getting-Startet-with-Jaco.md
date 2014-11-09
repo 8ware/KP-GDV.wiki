@@ -6,6 +6,7 @@ You should have installed the drivers and maybe the firmware: If that is not the
 
 Now you should be able to use Jacosoft to connect to the arm and use the software to make it move a little.
 
+
 NEXT is to make our own software connect to the arm.
 
 What we need to do that:
@@ -16,9 +17,9 @@ You need to build the libraries first.
 
 Windows: execute the bootstrap.bat file
 
-this prepares something, then run the bjam.exe via console, according to google some parameters may be necessary. it worked fine for me with bjam only.
+then run the bjam.exe via console, according to google some parameters may be necessary. it worked fine for me with bjam only.
 
-Now in ...\boost_1_57_0\stage\lib are all libs you may need.
+Now in ...\boost_1_57_0\stage\lib you can find all libs you may need.
 
 Linux: I did not test it with linux but i think the bootstrap.sh file is your friend and should do something similar to the .bat file. that should generate something bjam.exe like in the Linux-verse. Run it and is should be similar to the windows stuff.
 
@@ -36,18 +37,19 @@ The Linux Users should know how to do the equivalent / to tell their compiler wh
 
 To test if that worked so far create a new Project or use anything you have already.
 
-     #include "stdafx.h"
-     #include "libkindrv\kindrv.h"
+     #include <iostream>           // std::cout
+     #include <memory>             // std::unique_ptr
+     #include "libkindrv\kindrv.h" // KinDrv::JacoArm
 
-     int _tmain(int argc, _TCHAR* argv[])
+     int main(int argc, char* argv[])
      {
 	     //KinDrv::init_usb();
 	     try{
-	     KinDrv::JacoArm* arm = new KinDrv::JacoArm();
+		  auto arm = std::unique_ptr<KinDrv::JacoArm*>(new KinDrv::JacoArm());
 	     }
 	     catch (KinDrv::KinDrvException e){
-		     std::cout << e.what() << std::endl;
-		     return 0;
+		  std::cout << e.what() << std::endl;
+		  return 0;
 	     }
 	     std::cout << "Arm found!" << std::endl;
 
