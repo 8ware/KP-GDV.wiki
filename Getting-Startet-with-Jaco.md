@@ -45,7 +45,7 @@ To test if that worked so far create a new Project or use anything you have alre
      {
 	     //KinDrv::init_usb();
 	     try{
-		  auto arm = std::unique_ptr<KinDrv::JacoArm*>(new KinDrv::JacoArm());
+		  auto arm = std::unique_ptr<KinDrv::JacoArm>(new KinDrv::JacoArm());
 	     }
 	     catch (KinDrv::KinDrvException e){
 		  std::cout << e.what() << std::endl;
