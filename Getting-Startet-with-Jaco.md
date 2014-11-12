@@ -1,5 +1,3 @@
-The below is not tested with the jaco arm yet. This will happen thuesday i hope.
-
 What is accomplished so far:
 
 You should have installed the drivers and maybe the firmware: If that is not the case start [HERE](https://github.com/8ware/KP-GDV/wiki/Install-Jaco-Arm)
@@ -31,7 +29,7 @@ in the msvc folder find the matching visual studio version of the libusb static 
 
 For the Linux Users: I see makefiles in the libusb files, It would be nice if someone else could write this part of the tutorial.
 
-In your Visual studio Project you will have to make that .lib file a dependency. Right click your project -> Properties -> Linker -> Input -> Additional Dependencies and add the libusb-1.0.lib . using the .dll didn't work for me.
+In your Visual studio Project you will have to make that .lib file a dependency. Right click your project -> Properties -> Linker -> Input -> Additional Dependencies and add the libusb-1.0.lib . using the .dll didn't work for me. The .exe file will need the .dll file anyways.
 
 The Linux Users should know how to do the equivalent / to tell their compiler what is needed. I Guess it is something with a Make File.
 
@@ -59,3 +57,9 @@ To test if that worked so far create a new Project or use anything you have alre
 Use the code above and add anything that pops errors to the project. First of all you will need the kindrv, which I forgot to mention earlier. In the Jaco_Resources Folder which was provided [HERE](https://cloudstore.zih.tu-dresden.de/public.php?service=files&t=3ad0ae227d101c32d7c0afd6718cedc9) in Jaco_Resources\GetMyApple is a folder libkindrv. Copy the whole folder to your Project folder. In Visual Studio I had to add kindrv.h and .cpp and exception.h and .hpp in order to get this to work.
 
 Now after all of that the arm should be found and connected... however it is not confirmed via a test yet.
+After a long time of debuging and search i found out, that libusb doesn't support all drivers out of the box. Again thats a Windows Driver Issue, It could work with linux.
+###Windows###
+I Downloaded [THIS](http://zadig.akeo.ie/) Tool. Run the .exe and click options -> "list all devices".
+The jaco arm should appear in the dropdown menu. Select winusb and start the process (replace driver)
+After this the arm will be recognized. Jacosoft will still work after this.
+With all that said and done I hope we are ready to start the real work.
