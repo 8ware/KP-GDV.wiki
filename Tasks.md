@@ -10,7 +10,7 @@ Calibration of Kinect-Jaco Setup
 
 * Recognize at least 3 positions in 3D-space
   * Get red BB
-  * Recognize BBwith OpenCV
+  * Recognize BB with OpenCV
   * Rotate arm till BB is recognized
   * Find at least 3 linear-independent points
 * Map coordinate systems with rigid body transformation
