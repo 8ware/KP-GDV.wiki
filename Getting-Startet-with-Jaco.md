@@ -22,7 +22,7 @@ Now in ...\boost_1_57_0\stage\lib you can find all libs you may need.
 
 **Linux:** I did not test it with linux but i think the bootstrap.sh file is your friend and should do something similar to the .bat file. that should generate something bjam.exe like in the Linux-verse. Run it and is should be similar to the windows stuff.
 
-#THE SECOND PART - USBLIB#
+#THE SECOND PART - LIBUSB#
 
 is to get usblib up and running. Download is available [HERE](http://sourceforge.net/projects/libusb/). here too we need to build the lib files first. The extraction should be obvious. Again Windows:
 
