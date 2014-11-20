@@ -12,6 +12,24 @@ We may not need this. But in this way we can do the math to improve the transfor
 
 After the 3 Locations are measured the Rigid Body Transformation kicks in.
 
+
+Calibration process (Pseudo):
+
+	grab ball
+	start calibration
+	//n linear independent calibration points [c_1, ... , c_n] with i:[0,n]
+	for(std::size_t i(0); i<n; ++i)
+		c_i = calcNewPosition(c_i-1);
+		//multiple hand rotations j (at same position c_i) to prevent occultation
+		for(std::size_t j(0);j<m;++j)
+			multiple kinect images m [k_1, ... , k_m]
+			-> 'combine' images (better quality): k = combine(k_1, ..., k_m)
+			-> estimate ball kinect position (how?): p_ij = getBallPosition(k)
+		// average kinect positions 
+		p_i = (Sum j p_ij)/m
+	// get affine transform tf
+	opencv::estimateAffine3D([p_1, ... , p_n], [c_1, ... , c_n], tf, ...)
+
 ## 2. Step - Improvement of the Calibration
 
 After the Coordinate Systems should be equalized we improve this.
