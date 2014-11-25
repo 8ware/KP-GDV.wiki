@@ -37,3 +37,10 @@ The Red ball in the hand of the Arm is still there.
 A Second Ball, Green or whatever, is placed on the Table.
 The Kinect measures it's position and hands the information to the arm. 
 Jaco will then move to the Green Balls Location except for the z Position, that should be a few centimeters higher so the Arm won't touch the ball. As soon as the arm gets there the kinect measures its position again to find out if the coordinate systems match and if not to improve the Calibration. 
+
+## 3. Continuos Update
+
+Because the arm [might have / has] a drift away from its initial coordinate system it could be an improvement to continuosly update the transformation between the arm and the kinect.
+This could be done by holding ring-buffers of known arm positions and correcponding kinect coordinates.
+Initially these buffers are filled with the 3+ points from the calibration step but each newly reached position can be written to the buffer. After each addition the transformation is updated / newly computed.
+After some time the ring buffer wraps around and the new points overwrite the old ones, which due to continuos drift are the most incorrect.
