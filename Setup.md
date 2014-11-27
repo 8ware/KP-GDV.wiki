@@ -24,6 +24,7 @@ There had been official OpenNI binaries on openni.org, but since the site has be
 You can use the precompiled OpenNI installer e.g. from [PCL](http://pointclouds.org/downloads/windows.html).
 
 If you really want to build it yourself you have to do the following:
+
 1. Download OpenNI source e.g. from [Github](https://github.com/OpenNI/OpenNI)
 2. Open the readme and install the requirements as given there but note:
     - The **Express Edition** of Visual Studio 2010 did **not work** for me, I had to install Ultimate because the build script searches for hard-coded registry paths not set by the Express Edition. For some of the projects a **C# compiler** is required. So you have to include this during the Visual Studio installation.
@@ -44,22 +45,17 @@ Jaco Arm
 ### Windows 7
 
 1. Plug in Arm
-
- Abort the search for drivers, you won't find it...
-
+    - Abort the search for drivers, you won't find it...
 2. 'Hardwaremanager' rightclick arm
+    - update Driversoftware
+    - search on local PC
+    - Stick:\Research_2013-06-26\1 - Jaco\driver
 
- update Driversoftware
+This is only required if you want to test the arm functionality with the vendor tool:
 
- search on local PC
-
- Stick:\Research_2013-06-26\1 - Jaco\driver
-
-3. Install Software
-
- Stick:\Research_2013-06-26\2 - Jacosoft [3.2.5.3] \setup.exe
-
-4. start software after you pluged in the Arm
+1. Install Software
+    - Stick:\Research_2013-06-26\2 - Jacosoft [3.2.5.3] \setup.exe
+2. Start software after you pluged in the Arm
 
 ### Windows 8+
 
