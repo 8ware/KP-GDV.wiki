@@ -62,3 +62,9 @@ Jaco Arm
 In Windows 8 and up you can not install drivers with invalid signature in step 3.
  You have to restart windows in a special mode to allow the installation and usage of the driver (each time you use it!)
  See: http://nt-guys.com/treiber-ohne-digitaler-signatur-installieren-windows-8/
+
+
+OpenCV
+------
+
+Version 2.4.9
