@@ -23,7 +23,7 @@ OpenNI Version 1.x is required because version 2.x does not support linux due to
 1. Download OpenNI source e.g. from [Github](https://github.com/OpenNI/OpenNI)
 2. Open the readme and install the requirements as given there but note:
     - The **Express Edition** of Visual Studio 2010 did **not work** for me, I had to install Ultimate because the build script searches for hard-coded registry paths not set by the Express Edition. For some of the projects a **C# compiler** is required. So you have to include this during the Visual Studio installation.
-    - **Python 3.4 does not work**. It will crash during the build with `UnicodeDecodeError: 'charmap' codec can't decode byte 0x81 in position 181: character maps to <undefined>`. Python 2.7.8 worked for me.
+    - **Python 3.4 does not work**. It will crash during the build with `UnicodeDecodeError: 'charmap' codec can't decode byte 0x81 in position 181: character maps to <undefined>`. Python 2.7.8 worked for me. You need to install the proper pywin version for Python 2.7.
     - To get the compilation of the OpenNI.java wrapper compiling I had to replace line 82 in the file `OpenNI\Platform\Win32\Build\BuildJava.py`, which is using a asterisk for wildcard inclusion with the explicit version:
 ```python
 cmd += '-d "' + TEMP_BUILD_DIR + '"'
