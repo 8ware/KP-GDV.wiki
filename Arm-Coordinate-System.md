@@ -19,4 +19,8 @@ Z Axis seems to control/rotate the Hand only.
 
 ## Finger Position ##
 
+These define if the Fingers are opened or closed. The Range seems to be between 0 and 64. However, the lowest value we got was around 5 and the highest around 55.
+
 ## Trajectories ##
+
+The arm has 6 actuators which can be set individually. More research could provide more detail in that.
