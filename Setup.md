@@ -83,12 +83,15 @@ Change the build directory to something like 'kinjo/build/vc12'.
 
 You can use the command line: 
 ```batch
+cd C:/Path/To/Kinjo/
 mkdir build
 cd build
 mkdir vc12
 cd vc12
-cmake -G "Visual Studio 12" -DOpenCV_DIR="Path/To/OpenCV/build" -DLIBUSB_1_ROOT="Path/To/LibUsb/" ../../
+cmake -G "Visual Studio 12" -DOpenCV_DIR="Path/To/OpenCV/build" -DLIBUSB_1_ROOT="Path/To/LibUsb/" "Path/To/Our/CMakeLists.txt"
 ```
+
+Note that you need access to the opencv dll`s either by adding them to the system path or copying them into your build directory.
 
 **Linux:**
 ```batch
