@@ -74,7 +74,7 @@ Version 2.4.10
 Build
 ===
 
-We are using *cmake* to allow building platform independent.
+We are using *cmake* to allow building platform independent. Version 2.8.12 is the minimum.
 
 **Windows:**
 Either use cmake-gui and add the keys *OpenCV_DIR* and *LIBUSB_1_ROOT* pointing to the root directories of the libraries.
@@ -86,7 +86,7 @@ mkdir build
 cd build
 mkdir vc12
 cd vc12
-cmake -G "Visual Studio 12" -DOpenCV_DIR="Path/To/OpenCV/build" -DLIBUSB_1_ROOT="Path/To/LibUsb/build" ../../
+cmake -G "Visual Studio 12" -DOpenCV_DIR="Path/To/OpenCV/build" -DLIBUSB_1_ROOT="Path/To/LibUsb/" ../../
 ```
 
 **Linux:**
