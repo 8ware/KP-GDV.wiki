@@ -58,10 +58,6 @@ In Windows 8 and up you can not install drivers with invalid signature in step 3
 Download is available [HERE](http://sourceforge.net/projects/libusb/files/libusb-1.0/). 
 
 **Windows:**
-in the msvc folder find the matching visual studio version of the libusb static project. Launch it and build the project. Your generated lib is now at libusb-1.0.19\Win32\Debug\lib in case your build target was debug... otherwise it is in Release/lib... Copy that file to a place where your compiler should find it.
-
-In your Visual studio Project you will have to make that .lib file a dependency. Right click your project -> Properties -> Linker -> Input -> Additional Dependencies and add the libusb-1.0.lib. The .exe file will need the .dll file anyways.
-
 libusb doesn't support all drivers out of the box. Again thats a Windows Driver Issue, It could work with linux.
 I Downloaded [THIS](http://zadig.akeo.ie/) Tool. Run the .exe and click options -> "list all devices".
 The jaco arm should appear in the dropdown menu. Select winusb and start the process (replace driver)
@@ -73,4 +69,31 @@ TODO
 
 # OpenCV
 
-Version 2.4.9
+Version 2.4.10
+
+Build
+===
+
+We are using *cmake* to allow building platform independent.
+
+**Windows:**
+Either use cmake-gui and add the keys *OpenCV_DIR* and *LIBUSB_1_ROOT* pointing to the root directories of the libraries.
+Change the build directory to something like 'kinjo/build/vc12'.
+
+You can use the command line: 
+```batch
+mkdir build
+cd build
+mkdir vc12
+cd vc12
+cmake -G "Visual Studio 12" -DOpenCV_DIR="Path/To/OpenCV/build" -DLIBUSB_1_ROOT="Path/To/LibUsb/build" ../../
+```
+
+**Linux:**
+```batch
+mkdir build
+cd build
+mkdir make
+cd make
+cmake -G "Unix Makefiles" ../../
+```
