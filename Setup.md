@@ -55,7 +55,7 @@ In Windows 8 and up you can not install drivers with invalid signature in step 3
 
 ### LIBUSB
 
-Download is available [HERE](http://sourceforge.net/projects/libusb/). 
+Download is available [HERE](http://sourceforge.net/projects/libusb/files/libusb-1.0/). 
 
 **Windows:**
 in the msvc folder find the matching visual studio version of the libusb static project. Launch it and build the project. Your generated lib is now at libusb-1.0.19\Win32\Debug\lib in case your build target was debug... otherwise it is in Release/lib... Copy that file to a place where your compiler should find it.
@@ -70,10 +70,6 @@ With all that said and done I hope we are ready to start the real work.
 
 **Linux:**
 TODO
-
-### BOOST
-
-In our version Boost [Website](http://www.boost.org/) is **optional**. It is used to synchronize sending of commands to the arm if KINDRV_THREAD_SAFE is defined.
 
 # OpenCV
 
