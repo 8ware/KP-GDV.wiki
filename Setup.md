@@ -69,12 +69,13 @@ TODO
 
 # OpenCV
 
-Version 2.4.10
+Version 2.4.10 [here](http://opencv.org/downloads.html)
 
 Build
 ===
 
 We are using *cmake* to allow building platform independent. Version 2.8.12 is the minimum.
+Version 3.* from [here](http://www.cmake.org/download/) is best.
 
 **Windows:**
 Either use cmake-gui and add the keys *OpenCV_DIR* and *LIBUSB_1_ROOT* pointing to the root directories of the libraries.
