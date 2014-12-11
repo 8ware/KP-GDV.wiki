@@ -27,8 +27,9 @@ Calibration process (Pseudo):
 			-> estimate ball kinect position (how?): p_ij = getBallPosition(k)
 		// average kinect positions 
 		p_i = (Sum j p_ij)/m
-	// get affine transform tf
-	opencv::estimateAffine3D([p_1, ... , p_n], [c_1, ... , c_n], tf, ...)
+	// get transform tf
+	tf = ComputeTransformation([p_1, ... , p_n], [c_1, ... , c_n])
+        // We can not use opencv::estimateAffine3D() see: http://stackoverflow.com/questions/11976059/opencv-estimateaffine3d-breaks-for-coplanar-points
 
 ## 2. Step - Improvement of the Calibration
 
