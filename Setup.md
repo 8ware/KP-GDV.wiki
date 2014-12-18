@@ -65,7 +65,7 @@ After this the arm will be recognized. Jacosoft will still work after this.
 With all that said and done I hope we are ready to start the real work.
 
 **Linux:**
-TODO
+`apt-get install libusb-1.0-0-dev`
 
 # OpenCV
 
