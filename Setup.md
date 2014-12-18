@@ -17,6 +17,9 @@ OpenNI Version 1.x is required because version 2.x does not support linux due to
    adjusted in order to work after compilation.
 5. Also the OpenNI's module (?) for PrimeSense must be installed...for some reason: `apt-get install libopenni-sensor-primesense-dev`
 
+If you are building on a 32bit Linux you have to patch OpenNI:
+In "usr/include/ni/Include/XnPlatform.h" ~line 64 the incorrect define i386 in `#elif (__linux__ && (i386 || __x86_64__))` has to be replaced with `__i386__`.
+
 ## Windows
 
 There had been official OpenNI binaries on openni.org, but since the site has been shut down there is no official source.
