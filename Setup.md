@@ -32,7 +32,7 @@ in 'XnPlatform.h' line 57-59.
 
 Install the Kinect for Windows Runtime `KinectRuntime-v1.6-Setup.exe` from [here](http://www.microsoft.com/en-us/download/details.aspx?id=34811)
 
-Install the mssdk openni bridge `kinect-mssdk-openni-bridge-v1.6.0.0-for-1.5.2.23` from [here](https://code.google.com/p/kinect-mssdk-openni-bridge/)
+Install the mssdk openni bridge `kinect-mssdk-openni-bridge-v1.6.0.0-for-1.5.2.23` from [here](https://code.google.com/p/kinect-mssdk-openni-bridge/). To do this run the install.bat with admin rights.
 
 # Jaco Arm
 
