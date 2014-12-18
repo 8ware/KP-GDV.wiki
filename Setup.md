@@ -20,11 +20,19 @@ OpenNI Version 1.x is required because version 2.x does not support linux due to
 ## Windows
 
 There had been official OpenNI binaries on openni.org, but since the site has been shut down there is no official source.
-You can use the precompiled OpenNI installer e.g. from [PCL](http://pointclouds.org/downloads/windows.html).
+You can use the precompiled OpenNI installer (*OpenNI 1.5.4 (patched)*) e.g. from [PCL](http://pointclouds.org/downloads/windows.html).
 
-Install the Kinect for Windows Runtime from [here](http://www.microsoft.com/en-us/download/details.aspx?id=34811)
+To use it with Visual Studio 2013 you have to comment out the check:
+```
+#if _MSC_VER > 1600 // After MSVC8 (2010)
+#error Xiron Platform Abstraction Layer - Win32 - Microsoft Visual Studio versions above 2010 (10.0) are not supported!
+#endif
+```
+in 'XnPlatform.h' line 57-59.
 
-Install the mssdk openni bridge from [here](https://code.google.com/p/kinect-mssdk-openni-bridge/)
+Install the Kinect for Windows Runtime `KinectRuntime-v1.6-Setup.exe` from [here](http://www.microsoft.com/en-us/download/details.aspx?id=34811)
+
+Install the mssdk openni bridge `kinect-mssdk-openni-bridge-v1.6.0.0-for-1.5.2.23` from [here](https://code.google.com/p/kinect-mssdk-openni-bridge/)
 
 # Jaco Arm
 
