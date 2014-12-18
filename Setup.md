@@ -20,7 +20,7 @@ OpenNI Version 1.x is required because version 2.x does not support linux due to
 ## Windows
 
 There had been official OpenNI binaries on openni.org, but since the site has been shut down there is no official source.
-You can use the precompiled OpenNI installer (*OpenNI 1.5.4 (patched)*) e.g. from [PCL](http://pointclouds.org/downloads/windows.html).
+You can use the precompiled OpenNI installer (*OpenNI 1.5.4 (patched)*) e.g. from [PCL](http://pointclouds.org/downloads/windows.html). (32 Bit)
 
 To use it with Visual Studio 2013 you have to comment out the check:
 ```
