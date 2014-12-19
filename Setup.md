@@ -42,6 +42,10 @@ Install the mssdk openni bridge `kinect-mssdk-openni-bridge-v1.6.0.0-for-1.5.2.2
 
 ## Driver
 
+The pure C++ driver which is located under `external` is a modified version of a
+[project of fawkesrobotics.org](http://www.fawkesrobotics.org/projects/libkindrv)
+and only requires LibUSB as dependency.
+
 ### Windows 7
 
 1. Plug in Arm
