@@ -1,105 +1,113 @@
 Setup
-===
+=====
 
-# Kinect
+This page describes the setup of *Kinjo* on both Linux and Windows. The
+applications requires OpenNI 1.x (due to licensing issues with version 2.x
+[[1][]]) as well as OpenCV 2.x to be installed.
+To enable OpenNI to detect the Kinect camera as production node for depth and
+RGB images, an additional driver is required which can be found on
+[github](https://github.com/avin2/SensorKinect).
+The Jaco arm uses the driver located under `external/libkindrv` which is
+actually an adjusted version of the pure C++ driver found on
+[fawkesrobotics.org](http://www.fawkesrobotics.org/projects/libkindrv) and only
+requires LibUSB 1.0 as dependency.
 
-OpenNI Version 1.x is required because version 2.x does not support linux due to licensing issues see http://robotica.unileon.es/mediawiki/index.php/PCL/OpenNI_tutorial_1:_Installing_and_testing
 
-## Linux
+Linux
+-----
 
-1. Install required dependencies: `apt-get install g++ python libusb-1.0-0-dev freeglut3-dev`
-2. Install OpenNI either via `apt-get install libopenni-dev` or by building and installing it from [sources](https://github.com/OpenNI/OpenNI)
-3. Install drivers (?) by building and installing it from
-   [sources](https://github.com/avin2/SensorKinect)
-4. Build example, e.g. `Samples/NiSimpleViewer`, with  
-   `g++ -I/usr/include/ni -o NiSimpleViewer NiSimpleViewer.cpp -lGL -lglut -lOpenNI`  
-   **Note**, that the path to the `SamplesConfig.xml` file (line 38) have to be
-   adjusted in order to work after compilation.
-5. Also the OpenNI's module (?) for PrimeSense must be installed...for some reason: `apt-get install libopenni-sensor-primesense-dev`
+The following instructions were tested under Debian jessie with kernel 3.16 on
+a 64 Bit architecture.
+
+### Dependencies
+
+```sh
+sudo apt-get install libusb-1.0-0-dev libopencv-dev libopenni-dev
+```
+
+The packages `g++` and `python` are also required but should be already
+installed.
 
 **NOTE:** If you are building on a 32bit Linux you have to patch OpenNI:
-In "usr/include/ni/Include/XnPlatform.h" ~line 64 the incorrect define i386 in
+In "/usr/include/ni/XnPlatform.h" ~line 64 the incorrect define `i386` in
 `#elif (__linux__ && (i386 || __x86_64__))` has to be replaced with `__i386__`.
 
-## Windows
+#### Kinect Driver
 
-There had been official OpenNI binaries on openni.org, but since the site has been shut down there is no official source.
-You can use the precompiled OpenNI installer (*OpenNI 1.5.4 (patched)*) e.g. from [PCL](http://pointclouds.org/downloads/windows.html). (32 Bit)
+Since the driver is not available as deb-package it must be build from sources:
+```sh
+git clone https://github.com/avin2/SensorKinect && \
+cd SensorKinect/Platform/Linux/CreateRedist && \
+./RedistMaker && \
+cd ../Redist/* && \
+sudo ./install.sh
+```
 
-To use it with Visual Studio 2013 you have to comment out the check:
+### Building Kinjo
+
+In the root directory of the repository enter following commands:
+```sh
+mkdir build && \
+cd build && \
+cmake .. && \
+make
+```
+
+
+Windows
+-------
+
+### Dependencies
+
+#### OpenNI
+
+There had been official OpenNI binaries on openni.org, but since the site has
+been shut down there is no official source. A precompiled OpenNI installer
+(*OpenNI 1.5.4 (patched)*, 32 Bit) is available at
+[pointclouds.org](http://pointclouds.org/downloads/windows.html).
+
+To use it with Visual Studio 2013 you have to comment out the check in
+'XnPlatform.h', line 57-59:
 ```
 #if _MSC_VER > 1600 // After MSVC8 (2010)
 #error Xiron Platform Abstraction Layer - Win32 - Microsoft Visual Studio versions above 2010 (10.0) are not supported!
 #endif
 ```
-in 'XnPlatform.h' line 57-59.
 
-Install the Kinect for Windows Runtime `KinectRuntime-v1.6-Setup.exe` from [here](http://www.microsoft.com/en-us/download/details.aspx?id=34811)
+#### Kinect Driver
 
-Install the mssdk openni bridge `kinect-mssdk-openni-bridge-v1.6.0.0-for-1.5.2.23` from [here](https://code.google.com/p/kinect-mssdk-openni-bridge/). To do this run the install.bat with admin rights.
+Install the Kinect for Windows Runtime `KinectRuntime-v1.6-Setup.exe` from
+[here](http://www.microsoft.com/en-us/download/details.aspx?id=34811)
 
-# Jaco Arm
+Install the MSSDK-Openni bridge version v1.6.0.0 from
+[here](https://code.google.com/p/kinect-mssdk-openni-bridge) (run the
+`install.bat` with admin rights).
 
-## Driver
+#### Jaco Arm Driver
 
-The pure C++ driver which is located under `external` is a modified version of a
-[project of fawkesrobotics.org](http://www.fawkesrobotics.org/projects/libkindrv)
-and only requires LibUSB as dependency.
+Since the driver is written in C++ and incorporated into this repository no
+additional driver has to be installed. Instead, the driver's dependency LibUSB 
+must be provided. A download is available on
+[sourceforge.net](http://sourceforge.net/projects/libusb/files/libusb-1.0). 
 
-### Windows 7
+**Note:** An apparent Windows Driver issue is that LibUSB doesn't support all
+drivers out of the box. The [Zadig-tool](http://zadig.akeo.ie) can help to
+solve this problem. Run the `.exe` and click options &rarr; `list all devices`.
+The Jaco arm should appear in the dropdown menu. Select winusb and start the
+process (replace driver) after the arm was recognized.
 
-1. Plug in Arm
-    - Abort the search for drivers, you won't find it...
-2. 'Hardwaremanager' rightclick arm
-    - update Driversoftware
-    - search on local PC
-    - Stick:\Research_2013-06-26\1 - Jaco\driver
-
-This is only required if you want to test the arm functionality with the vendor tool:
-
-1. Install Software
-    - Stick:\Research_2013-06-26\2 - Jacosoft [3.2.5.3] \setup.exe
-2. Start software after you pluged in the Arm
-
-### Windows 8+
-
-In Windows 8 and up you can not install drivers with invalid signature in step 3.
- You have to restart windows in a special mode to allow the installation and usage of the driver (each time you use it!)
- See: http://nt-guys.com/treiber-ohne-digitaler-signatur-installieren-windows-8/
-
-### Linux
-
-Nothing to do... :)
-
-## kindrv dependencies
-
-### LIBUSB
-
-Download is available [HERE](http://sourceforge.net/projects/libusb/files/libusb-1.0/). 
-
-**Windows:**
-libusb doesn't support all drivers out of the box. Again thats a Windows Driver Issue, It could work with linux.
-I Downloaded [THIS](http://zadig.akeo.ie/) Tool. Run the .exe and click options -> "list all devices".
-The jaco arm should appear in the dropdown menu. Select winusb and start the process (replace driver)
-After this the arm will be recognized. Jacosoft will still work after this.
-With all that said and done I hope we are ready to start the real work.
-
-**Linux:**
-`apt-get install libusb-1.0-0-dev`
-
-# OpenCV
+#### OpenCV
 
 Version 2.4.10 [here](http://opencv.org/downloads.html)
 
-Build
-===
+### Building Kinjo
 
-We are using *cmake* to allow building platform independent. Version 2.8.12 is the minimum.
-Version 3.* from [here](http://www.cmake.org/download/) is best.
+We are using *cmake* to allow building platform independent. Version 2.8.12 is
+the minimum. Version 3.x from [here](http://www.cmake.org/download) works best.
 
-**Windows:**
-Either use cmake-gui and add the keys *OpenCV_DIR* and *LIBUSB_1_ROOT* pointing to the root directories of the libraries.
-Change the build directory to something like 'kinjo/build/vc12'.
+Either use cmake-gui and add the keys *OpenCV_DIR* and *LIBUSB_1_ROOT* pointing
+to the root directories of the libraries. Change the build directory to
+something like 'kinjo/build/vc12'.
 
 You can use the command line: 
 ```batch
@@ -111,13 +119,11 @@ cd vc12
 cmake -G "Visual Studio 12" -DOpenCV_DIR="Path/To/OpenCV/build" -DLIBUSB_1_ROOT="Path/To/LibUsb/" Path/To/Our/CMakeLists.txt
 ```
 
-Note that you need access to the opencv dll`s either by adding them to the system path or copying them into your build directory.
+Note that you need access to the OpenCV dll's either by adding them to the
+system path or copying them into your build directory.
 
-**Linux:**
-```batch
-mkdir build
-cd build
-mkdir make
-cd make
-cmake -G "Unix Makefiles" ../../
-```
+
+
+
+[1]: http://robotica.unileon.es/mediawiki/index.php/PCL/OpenNI_tutorial_1:_Installing_and_testing
+     "PCL/OpenNI tutorial 1: Installing and testing"
