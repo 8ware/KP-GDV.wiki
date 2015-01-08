@@ -53,6 +53,12 @@ cmake .. && \
 make
 ```
 
+After successfully building the application *Kinjo* can be run by executing
+```
+sudo ./kinjo
+```
+**Note**, that root permissions are required to access the arm.
+
 
 Windows
 -------
