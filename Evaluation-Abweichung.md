@@ -1,0 +1,2 @@
+Erkenntnis: Arm fährt nicht weit genug in Z-Richtung nach oben, nicht weit genug in positive Y-Richtung. X-Achse ist relativ stabil.
+TODO: in Achsen-Richtungen weiter gehen und schauen, ob die Abweichung wächst, je weiter in die Achsen-Richtung man geht.
