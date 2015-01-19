@@ -23,8 +23,18 @@ Struktur
 * für uns Klassendiagramm
 * Zustandsdiagramm
 
-### Arm Mock
+### Mock Implementationen
 
+* Ziel: Umgebung schaffen, in der die Kalibrierung entwickelt und getestet werden kann, ohne, dass man den Arm und Kamera braucht.
+* grundlegende Funktionalität muss vorhanden sein und richtig funktionieren, damit Vertrauen in die mathematischen Teile des Algorithmus gegeben ist.
+
+#### Mock Arm
+
+* Simuliert alle Funktionen des Arms mit oder ohne Ungenauigkeiten(Die beim echten Arm nicht abzuschalten gehen)
+
+#### Mock Vision
+
+* TODO:  BITTE ERGÄNZEN
 * was soll das sein, wozu ist das gut, wie funktioniert das?
 
 ### Arm
