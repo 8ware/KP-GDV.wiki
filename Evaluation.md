@@ -6,4 +6,4 @@ Userguide: http://kinovarobotics.com/wp-content/uploads/2012/04/JACO_User_Guide-
 Jaco Specifications with standard deviations. According to this, max. mechanical deviation is 8mm, which is far less than our tests have shown (20-50 mm).
 http://www.clearpathrobotics.com/wp-content/uploads/2013/11/kinova-jaco-spec-sheet-2012.pdf
 
-![](https://raw.githubusercontent.com/8ware/KP-GDV/2a36ff250d855e80204d7dcb38bae60e3a83422e/Evaluation%20Jaco%20Arm.png)
+[[/graphics/Evaluation_Jaco-Arm.png]]
