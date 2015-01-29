@@ -3,6 +3,8 @@
 Arm is always too low in z-direction (upwards) for about 2 cm. The deviations in the other axis (x,y) are relatively accurate (<1cm). 
 A problem not yet addressed is the rotation of the hand during any movement, which needs to be corrected to the default position ("from above") by another move-instruction.
 
+http://rll.berkeley.edu/RSS2014Workshop/12-abstract.pdf
+
 **Userguide:**
 
 http://kinovarobotics.com/wp-content/uploads/2012/04/JACO_User_Guide-1.2.7_RELEASED.pdf
