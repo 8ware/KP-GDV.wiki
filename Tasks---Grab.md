@@ -6,6 +6,7 @@ Also nehmen wir am besten den Rechtsklick zum greifen (und hinlegen?) und den Li
 ZIEL: Ball aufheben und an anderer Stelle wieder ablegen.
 
 Schrittfolge aufnehmen:
+
 1. Nach Rechtsklick über das Objekt navigieren. (in kartesischem Koordinatensystem) (Von Kinect validieren lassen, dass ein Object (Ball) an der Stelle liegt)
 
 2. Finger weit öffnen, Handrotation nachjustieren (von oben greifen)
@@ -17,6 +18,7 @@ Schrittfolge aufnehmen:
 5. nach oben fahren und hoffen, dass das Objekt tatsächlich gegriffen wurde.
 
 Schrittfolge ablegen:
+
 1. Rechtsklicken auf eine Position (Hand der Person die den Ball nimmt/ Tischplatte)
 
 2. Jaco fährt über diese Position, erst Z Wert, dann den Rest, damit der Arm möglichst nicht durch die Hand fährt... oder wir bauen noch eine Dynamische Deadzone, damit die Hand nicht getroffen wird.
