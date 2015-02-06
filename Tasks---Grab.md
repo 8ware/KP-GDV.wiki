@@ -35,6 +35,9 @@ grab/drop items higher than the start position
 deadzones, arm will just not move if not reachable and go to the next coordinates, change state etc as if everything went right.
 
 ## possible Demo
+
 *grab ball and drop it into a box
+
 *grab ball and give it to a person
+
 *take 3 balls laying around and put them in order relative to kinect
