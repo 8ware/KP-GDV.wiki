@@ -1,26 +1,29 @@
-# Grab the Ball
+# Grab the ball
 
-Wir verwenden aktuell den Linksklick zum bewegen des Arms. Das sollte so bleiben, zumindest bis wir fertig sind.
-Also nehmen wir am besten den Rechtsklick zum greifen (und hinlegen?) und den Linksklick zum rumfahren.
+Since we use left mouse click for simple arm movement we should use a rightclick if we want to grab something.
 
-ZIEL: Ball aufheben und an anderer Stelle wieder ablegen.
+Aim: grab a ball (or something else) and put it somewhere else. (in a box)
 
-Schrittfolge aufnehmen:
+Steps to grab a ball:
 
-1. Nach Rechtsklick über das Objekt navigieren. (in kartesischem Koordinatensystem) (Von Kinect validieren lassen, dass ein Object (Ball) an der Stelle liegt)
+1. to avoid any unpleasent arm/something contact the arm first goes to a fix start position and opens its fingers in advance.
 
-2. Finger weit öffnen, Handrotation nachjustieren (von oben greifen)
+1. navigate above the Item
 
-3. Sehr langsam mit virtueller Joysticksteuerung nach unten fahren, bis die Höhe stimmt. Die Höhe stimmt, wenn die Handposition <= Höhe des Klicks+eventueller Offset gilt.
+1. At this point adjust the handrotation (Ball -> Above, Cylindric Object -> sideways,...)
 
-4. Finger schließen.
+1. lower the hand carefully 
 
-5. nach oben fahren und hoffen, dass das Objekt tatsächlich gegriffen wurde.
+1. close fingers
 
-Schrittfolge ablegen:
+1. go back to starting position to prove the Arm took the object
 
-1. Rechtsklicken auf eine Position (Hand der Person die den Ball nimmt/ Tischplatte)
+Steps to drop the object at a given location:
 
-2. Jaco fährt über diese Position, erst Z Wert, dann den Rest, damit der Arm möglichst nicht durch die Hand fährt... oder wir bauen noch eine Dynamische Deadzone, damit die Hand nicht getroffen wird.
+1. make sure we are in start position. (we assume the item is in the hand at this point, validate?)
 
-3. Nun, da Jaco nur wenige Zentimeter über dem Ziel ist lässt er den Ball fallen -> Finger öffnen
+1. navigate x and y coordinates of the dropzone
+
+1. lower hand until done
+
+1. drop item
