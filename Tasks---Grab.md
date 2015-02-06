@@ -34,6 +34,8 @@ grab/drop items higher than the start position
 
 deadzones, arm will just not move if not reachable and go to the next coordinates, change state etc as if everything went right.
 
+the direction from which the arm should grab a cup of tea or something, we only grab from above and maybe sideways
+
 ## possible Demo
 
 * grab ball and drop it into a box
