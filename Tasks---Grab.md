@@ -36,8 +36,8 @@ deadzones, arm will just not move if not reachable and go to the next coordinate
 
 ## possible Demo
 
-*grab ball and drop it into a box
+* grab ball and drop it into a box
 
-*grab ball and give it to a person
+* grab ball and give it to a person
 
-*take 3 balls laying around and put them in order relative to kinect
+* take 3 balls laying around and put them in order relative to kinect
