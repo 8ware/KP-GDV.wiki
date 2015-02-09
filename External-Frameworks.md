@@ -9,5 +9,5 @@ This example would use the default logger. To specify another one, you can creat
 and use it with <br>
 	`anotherLogger->info("log message");` or <br>
 	`CLOG(INFO, "nameOfLogger") << "log message 2";`<br>
-which does the same. <br>
+(Both lines of code do the same thing) <br>
 Further informations you find at their project site [https://github.com/easylogging/easyloggingpp](https://github.com/easylogging/easyloggingpp).
