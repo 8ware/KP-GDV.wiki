@@ -1,5 +1,5 @@
-Setup
-=====
+Prerequisites
+=============
 
 This page describes the setup of *Kinjo* on both Linux and Windows. The
 applications requires OpenNI 1.x (due to licensing issues with version 2.x
@@ -42,22 +42,6 @@ cd SensorKinect/Platform/Linux/CreateRedist && \
 cd ../Redist/* && \
 sudo ./install.sh
 ```
-
-### Building Kinjo
-
-In the root directory of the repository enter following commands:
-```sh
-mkdir build && \
-cd build && \
-cmake .. && \
-make
-```
-
-After successfully building the application *Kinjo* can be run by executing
-```
-sudo ./kinjo
-```
-**Note**, that root permissions are required to access the arm.
 
 
 Windows
@@ -106,7 +90,42 @@ process (replace driver) after the arm was recognized.
 
 Version 2.4.10 [here](http://opencv.org/downloads.html)
 
-### Building Kinjo
+
+
+Build Kinjo
+===========
+
+The sources can be obtained by cloning the repository:
+```
+$ git clone git://github.com/8ware/KP-GDV.git
+```
+Afterwards the rapidjson submodule must be initialized and updated from within
+the cloned repository:
+```
+$ git submodule update --init
+```
+Finally the application can be built following a system specific description
+below.
+
+Linux
+-----
+
+In the root directory of the repository enter following commands:
+```sh
+mkdir build && \
+cd build && \
+cmake .. && \
+make
+```
+
+After successfully building the application *Kinjo* can be run by executing
+```
+sudo ./kinjo
+```
+**Note**, that root permissions are required to access the arm.
+
+Windows
+-------
 
 We are using *cmake* to allow building platform independent. Version 2.8.12 is
 the minimum. Version 3.x from [here](http://www.cmake.org/download) works best.
@@ -133,7 +152,8 @@ Configuration & Running
 =======================
 
 The settings can be changed by editing the file `resources/config.json`.
-The configuration file is either given by the *first command line argument* or there has to be a file called *`config.json` in the execution directory*.
+The configuration file is either given by the *first command line argument* or
+there has to be a file called *`config.json` in the execution directory*.
 
 
 
