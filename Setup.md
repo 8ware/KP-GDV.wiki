@@ -129,6 +129,12 @@ Note that you need access to the OpenCV dll's either by adding them to the
 system path or copying them into your build directory.
 
 
+Configuration & Running
+=======================
+
+The settings can be changed by editing the file `resources/config.json`.
+The configuration file is either given by the *first command line argument* or there has to be a file called *`config.json` in the execution directory*.
+
 
 
 [1]: http://robotica.unileon.es/mediawiki/index.php/PCL/OpenNI_tutorial_1:_Installing_and_testing
