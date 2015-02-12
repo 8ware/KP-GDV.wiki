@@ -92,8 +92,8 @@ Version 2.4.10 [here](http://opencv.org/downloads.html)
 
 
 
-Build Kinjo
-===========
+Building Kinjo
+==============
 
 The sources can be obtained by cloning the repository:
 ```
