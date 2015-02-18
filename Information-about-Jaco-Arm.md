@@ -1,0 +1,46 @@
+#Arm Coordinate System#
+
+In this section is described how the Jaco arm is configured in means of its coordinate system.
+The arm knows the following information about its positions.
+
+## Position ##
+Position is meassured in meters. The direction towards the table is the negative Y direction.
+Z determines the hight of the arm, 0 is in most cases the hight of the table, unfortunatly you can't rely on that and the arm may push against the table, to abord via joystick is essential.
+The X axis is positive on the 'left' side of the arm, looking in table direction.
+
+## Rotation ##
+The arm rotation consists of 3 euler variables between -PI and +Pi.
+
+X axis defines ...
+
+Y axis defines ... see picture... TODO
+
+Z axis seems to control/rotate the hand only.
+
+## Finger Position ##
+
+This defines if the fingers are opened or closed. The range seems to be between 0 and 64. However, the lowest value we got was around 5 and the highest around 55.
+
+## Trajectories ##
+
+The arm has 6 actuators which can be set individually. More research could provide more detail in that. Via Kindrv::setcontrolang and Kindrv::setcontrolcart you can change the physical joystick's mode. With ang you can rotate each of the actuators. With cart you can move the hand in the coordinate system.
+
+# Move the Arm
+
+There are different ways to make the arm move via LibKinDrv. You can use the set_target_cart() method, set_target_ang() or the virtual joystick.
+
+## set_target_cart()
+
+We use this in most of our move methods. It takes the position, rotation and finger_position that should be reached as arguments. When called once the rotation will most likely be ignored.
+
+This method bears some problems. When used to rotate the hand or to move the fingers it changes position too. So the hand is droped a few centimeters if we want do rotate the hand. This results in this method to be inadequate for this purpose. Therefor we use it only if the arm is moved as well.
+
+## set_target_ang()
+
+This Method takes the joints positions and the finger positions as arguments. The joints are the motor positions of the arm. That is only useful for rotating the arm and opening/closing. TODO: check if that is so
+
+## virtual joystick
+
+TODO: add code sample
+
+The virtual joystick can be used to move and rotate the arm. Fingers seem to be not included. 
