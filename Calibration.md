@@ -28,14 +28,14 @@ If the vision position is valid, the current arm end effector position is stored
 
 1. Create an empty list of vision positions.
 2. The arm rotates its hand into the given number of rotations.
-    1. At each rotation the number of recognition attempts defined by the `Recognizer` are executed.
-    The `ManualRecognizer` only needs one attempt (one click into the image).
-    The `ColorBasedCircleRecognizer` takes a user defined number of attempts.
-        1. For each attempt the `Recognizer` returns the 2D image position of the calibration object.
-        If this position is valid, the `Vision` transforms this 2D position to a 3D position in its coordinate system.
-        If this 3D position has a depth, it is stored in the list of vision positions.
+At each rotation the number of recognition attempts defined by the `Recognizer` are executed.
+The `ManualRecognizer` only needs one attempt (one click into the image).
+The `ColorBasedCircleRecognizer` takes a user defined number of attempts.
+    1. For each attempt the `Recognizer` returns the 2D image position of the calibration object.
+    If this position is valid, the `Vision` transforms this 2D position to a 3D position in its coordinate system.
+    If this 3D position has a depth, it is stored in the list of vision positions.
 3. The vision position list is filtered.
-The filtering is done point by point by sorting them by distance to their average and removing the point with the highest distance until all points statisfy the given maximum distance. This lets the object with the majority of points recognized win (if there are multiple recognized objects).
+The filtering is done one point at a time by sorting them by distance to their average and removing the point with the highest distance until all points statisfy the given maximum distance. This lets the object with the majority of points recognized win (if there are multiple recognized objects).
 4. If the number of valid points is lower then the given percentage of all recognition attempts per arm position, the list of vision positions is cleared.
 5. The returned vision position at the arm position is the average of the remaining points.
 
