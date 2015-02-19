@@ -11,6 +11,8 @@ This matrix can either be loaded from a configuration file or given in code.
 
 ## `AutomaticCalibrator`
 
+The calibration runs asynchronously to allow parallel displaying of the current vision image.
+
 ### Preconditions
 * The `AutomaticCalibrator` needs an `arm::Arm`, a `vision::Vision`, a `recognition::Recognizer` and a `calibration::CalibrationPointGenerator`.
 * The Arm is required to hold the calibration object (ball) before initiating the calibration process.
