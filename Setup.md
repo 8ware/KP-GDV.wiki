@@ -122,7 +122,7 @@ After successfully building the application *Kinjo* can be run by executing
 ```
 sudo ./kinjo
 ```
-**Note**, that root permissions are required to access the arm.
+**Note:** that root permissions are required to access the arm.
 
 Windows
 -------
@@ -145,7 +145,7 @@ cmake -G "Visual Studio 12" -DOpenCV_DIR="Path/To/OpenCV/build" -DLIBUSB_1_ROOT=
 ```
 
 Note that you need access to the OpenCV dll's either by adding them to the
-system path or copying them into your build directory.
+system path or copying them into your build directory. Required are the core, highgui and imgproc dlls.
 
 
 Configuration & Running
