@@ -10,12 +10,8 @@ The X axis is positive on the 'left' side of the arm, looking in table direction
 
 ## Rotation ##
 The arm rotation consists of 3 euler variables between -PI and +Pi.
-
-X axis defines ...
-
-Y axis defines ... see picture... TODO
-
-Z axis seems to control/rotate the hand only.
+With pi, 0.0f, 0.0f we set the arm to grab from above.
+Doing so Z axis seems to control/rotate the hand only.
 
 ## Finger Position ##
 
