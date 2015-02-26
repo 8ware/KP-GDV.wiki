@@ -42,12 +42,27 @@ A second Problem with this mode is, that you can't rotate infinitly. After rotat
 
 ## virtual joystick
 
-`The virtual joystick can be used to move and rotate the arm. Fingers seem to be not included.`
-`TheJacoArm->start_api_ctrl();`
-`TheJacoArm->set_control_cart();`
-`std::this_thread::sleep_for(std::chrono::milliseconds(1000));`
-`TheJacoArm->push_joystick_button(2);`
-`printf("push\n");`
-`std::this_thread::sleep_for(std::chrono::milliseconds(500));`
-`TheJacoArm->release_joystick();`
-`TheJacoArm->stop_api_ctrl();`
+The virtual joystick can be used to move and rotate the arm. Fingers seem not to be included.
+
+The following code is used to press the yellow RejectButton at the virtual joystick
+```
+TheJacoArm->start_api_ctrl();
+TheJacoArm->set_control_cart();
+std::this_thread::sleep_for(std::chrono::milliseconds(1000));
+TheJacoArm->push_joystick_button(2);
+printf("push\n");
+std::this_thread::sleep_for(std::chrono::milliseconds(500));
+TheJacoArm->release_joystick();
+TheJacoArm->stop_api_ctrl();
+```
+
+With the following sequence it is possible to move the arm via virtual joystick.  For more information visit the github page of the libkindrv. https://github.com/personalrobotics/libkindrv
+
+```
+jaco_joystick_axis_t axes = {0};
+printf("* translate forth \n");
+axes.trans_fb = -2.5;
+arm->move_joystick_axis(axes);
+usleep(2e6);
+arm->release_joystick();
+```
