@@ -37,10 +37,9 @@ This method bears some problems. When used to rotate the hand or to move the fin
 
 ## set_target_ang()
 
-This Method takes the joints positions and the finger positions as arguments. The joints are the motor positions of the arm. That is only useful for rotating the arm and opening/closing. TODO: check if that is so
+This Method takes the joints positions and the finger positions as arguments. The joints are the motor positions of the arm. That is only useful for rotating the arm and opening/closing. Sometimes a problem occurs after using set_target_ang() which sets the arm to error_mode. To Solve this issue we press the reject key (button 2) with the virtual joystick for about half a second.
+A second Problem with this mode is, that you can't rotate infinitly. After rotating 9999 degrees in one direction the Hand won't rotate any further in that direction. After rotating back or restarting the arm it will be fine again. We handle this issue by printing a warning when the rotation reaches 8000 and we rotate back to 360 when it reaches 9500, which takes about X minutes.   
 
 ## virtual joystick
 
-TODO: add code sample
-
-The virtual joystick can be used to move and rotate the arm. Fingers seem to be not included. 
+The virtual joystick can be used to move and rotate the arm. Fingers seem to be not included.
