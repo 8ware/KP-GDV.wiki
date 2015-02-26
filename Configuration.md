@@ -5,14 +5,14 @@ To change a specific value update it in the config.json file found in the /resou
 bMinimalVisionOnly : 
 
 ### mock
-bUseMockImplementation : 
+bUseMockImplementation : bool if the mock implementation shall be used
 
 ### JacoArm
-fingers closed X,Y,Z : goal values for the grasping process of the hand
-fingers open X,Y,Z : goal values for the opening process of the hand
+fingers closed X,Y,Z : goal values for closing process
+fingers open X,Y,Z : goal values for opening process
 
 ### MockArm
-offset position, rotation, fingers : deviation values used to simulate inaccuracy of arm
+offset position, rotation, fingers : deviation values used to simulate inaccuracy of the arm
 initial position X, Y, Z : self-explaining
 initial rotation X, Y, Z : self-explaining
 initial fingerpos X, Y, Z : self-explaining
