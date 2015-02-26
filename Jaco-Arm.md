@@ -23,7 +23,7 @@ This defines if the fingers are opened or closed. The range seems to be between 
 
 ## Trajectories ##
 
-The arm has 6 actuators which can be set individually. More research could provide more detail in that. Via Kindrv::setcontrolang and Kindrv::setcontrolcart you can change the physical joystick's mode. With ang you can rotate each of the actuators. With cart you can move the hand in the coordinate system.
+The arm has 6 actuators which can be set individually. Via Kindrv::setcontrolang and Kindrv::setcontrolcart you can change the physical joystick's mode. With ang you can rotate each of the actuators. With cart you can move the hand in the coordinate system. With set_target_ang() each of the actuators can be rotated. The Array begins with 0 which represents the actuator at the base, counting from there the other acutators are lined up.
 
 # Move the Arm
 
