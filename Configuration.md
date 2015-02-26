@@ -2,10 +2,10 @@ This is an overview about configuration possibilities that are implemented yet.
 To change a specific value update it in the config.json file found in the /resources folder.
 
 ### other
-bMinimalVisionOnly : if set to true, just the image of the kinect is shown
+**bMinimalVisionOnly :** if set to true, just the image of the kinect is shown
 
 ### mock
-bUseMockImplementation : bool if the mock implementation shall be used
+**bUseMockImplementation :** bool if the mock implementation shall be used
 
 ### JacoArm
 fingers closed X,Y,Z : goal values for closing process
