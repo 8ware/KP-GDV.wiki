@@ -29,10 +29,6 @@ The arm is relatively accurate: In x-axis, it has nearly no inaccuracy. In y-and
 **Problem:**
 A problem not yet addressed is the rotation of the hand during any movement, which needs to be corrected to the default position ("from above") by an additional moveTo-instruction after any movement. Otherwise, that will lead to increasing inaccuracies in the reached positions.
 
-
-
-http://rll.berkeley.edu/RSS2014Workshop/12-abstract.pdf
-
 **Userguide:**
 
 http://kinovarobotics.com/wp-content/uploads/2012/04/JACO_User_Guide-1.2.7_RELEASED.pdf
@@ -53,4 +49,3 @@ It's interesting to know, however I'm not sure if that data is of any use for ou
 **Jaco Specifications** with standard deviations. According to this, max. mechanical deviation is 8mm.
 http://www.clearpathrobotics.com/wp-content/uploads/2013/11/kinova-jaco-spec-sheet-2012.pdf
 
-[[/graphics/Evaluation_Jaco-Arm.png]]
