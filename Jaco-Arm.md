@@ -42,4 +42,12 @@ A second Problem with this mode is, that you can't rotate infinitly. After rotat
 
 ## virtual joystick
 
-The virtual joystick can be used to move and rotate the arm. Fingers seem to be not included.
+`The virtual joystick can be used to move and rotate the arm. Fingers seem to be not included.`
+`TheJacoArm->start_api_ctrl();`
+`TheJacoArm->set_control_cart();`
+`std::this_thread::sleep_for(std::chrono::milliseconds(1000));`
+`TheJacoArm->push_joystick_button(2);`
+`printf("push\n");`
+`std::this_thread::sleep_for(std::chrono::milliseconds(500));`
+`TheJacoArm->release_joystick();`
+`TheJacoArm->stop_api_ctrl();`
