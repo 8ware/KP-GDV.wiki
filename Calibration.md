@@ -24,7 +24,7 @@ The calibration runs asynchronously to allow parallel displaying of the current 
 At each location the calibration objects vision position is estimated.
 If the vision position is not valid (no depth in kinect image / not recognized), an additional point is approached.
 If the vision position is valid, the current arm end effector position is stored together with the vision position in an array.
-3. After the given number of corresponding positions have been aquired, the transformation from the vision coordinate system to the arm coordinate system is calulated by [Least-Squares Rigid Motion Using SVD](http://igl.ethz.ch/projects/ARAP/svd_rot.pdf). The paper disallows reflections to calculate a rigid body transformation. We explicitly left out this step because the coordinate systems of the vision and the arm do not necessarily have the same handedness (e.g. kinect left hand vs Jaco arm right hand).
+3. After the given number of corresponding positions have been aquired, the transformation from the vision coordinate system to the arm coordinate system is calulated by [Least-Squares Rigid Motion Using SVD](http://igl.ethz.ch/projects/ARAP/svd_rot.pdf). The paper disallows reflections to calculate a rigid body transformation. We explicitly left out this step because the coordinate systems of the vision and the arm do not necessarily have the same handedness (e.g. kinect right handed vs Jaco arm left handed).
 
 ### For each calibration position
 
