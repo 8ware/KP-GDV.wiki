@@ -43,6 +43,16 @@ cd ../Redist/* && \
 sudo ./install.sh
 ```
 
+### udev rules for Jaco Arm
+
+Simply add following lines to `/etc/udev/rules.d/10-libkindrv.rules`:
+```
+#libkindrv Kinova arm rules
+SUBSYSTEM=="usb", ATTR{idVendor}=="22cd", MODE="0666", GROUP="x245"
+```
+Then reload the rules with `udevadm control --reload`. For more information
+refer to [[2][]].
+
 
 Windows
 -------
@@ -159,3 +169,5 @@ there has to be a file called *`config.json` in the execution directory*.
 
 [1]: http://robotica.unileon.es/mediawiki/index.php/PCL/OpenNI_tutorial_1:_Installing_and_testing
      "PCL/OpenNI tutorial 1: Installing and testing"
+[2]: https://wiki.archlinux.org/index.php/Udev
+     "udev (Arch Linux Wiki)"
