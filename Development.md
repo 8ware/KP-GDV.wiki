@@ -4,5 +4,5 @@ Developing Kinjo
 Tools
 -----
 
-* [http://umlet.com](UMLet) for UML diagrams (`doc/*.uxf`)
+* [UMLet](http://umlet.com) for UML diagrams (`doc/*.uxf`)
 
