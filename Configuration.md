@@ -1,6 +1,13 @@
 This is an overview about configuration possibilities that are implemented yet.
 To change a specific value update it in the config.json file found in the /resources folder.
 
+### Logging
+* **ConfigFile:** The path to the logging configuration file.
+
+### GUI
+* **ShowDepthImage:** Flag to indicate whether to show the depth image initially.
+* **ShowGrid:** Flag to indicate whether to show the grid initially.
+
 ### other
 * **bMinimalVisionOnly:** if set to true, just the image of the kinect is shown
 
