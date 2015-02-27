@@ -1,60 +1,70 @@
-This is an overview about configuration possibilities that are implemented yet.
-To change a specific value update it in the config.json file found in the /resources folder.
+This is an overview about configuration possibilities that are implemented,
+yet. To change a specific value update the `config.json` file found in the
+`/resources` directory.
 
 ### Logging
-* **ConfigFile:** The path to the logging configuration file.
+* `ConfigFile` (`string`): The path to the logging configuration file.
 
 ### GUI
-* **ShowDepthImage:** Flag to indicate whether to show the depth image initially.
-* **ShowGrid:** Flag to indicate whether to show the grid initially.
+* `ShowDepthImage` (`bool`): Flag to indicate whether to show the depth image
+  initially.
+* `ShowGrid` (`bool`): Flag to indicate whether to show the grid initially.
 
 ### other
-* **bMinimalVisionOnly:** if set to true, just the image of the kinect is shown
+* `bMinimalVisionOnly` (`bool`): if set to true, just the image of the kinect
+  is shown
 
 ### mock
-* **bUseMockImplementation:** bool if the mock implementation shall be used
+* `bUseMockImplementation` (`bool`): flag indicating whether the mock
+  implementation shall be used
 
 ### JacoArm
-* **fingers closed X,Y,Z:** goal values for closing process
-* **fingers open X,Y,Z:** goal values for opening process
+* `fingers closed X,Y,Z` (`int`): goal values for closing process
+* `fingers open X,Y,Z` (`int`): goal values for opening process
 
 ### MockArm
-* **offset position, rotation, fingers:** deviation values used to simulate inaccuracy of the arm
-* **initial position X, Y, Z:** self-explaining
-* **initial rotation X, Y, Z:** self-explaining
-* **initial fingerpos X, Y, Z:** self-explaining
+* `offset position, rotation, fingers` (`float`): deviation values used to
+  simulate inaccuracies of the arm
+* `initial position X, Y, Z` (`float`): arm position
+* `initial rotation X, Y, Z` (`float`): arm rotation
+* `initial fingerpos X, Y, Z` (`float`): finger position
 
 ### calibration
-* **bUseHardCodedCalibration:** bool for setting HardCodedCalibration on or off
-* **uiRandomCalibrationPointGeneratorSeed:** seed for generating random calibration point
+* `bUseHardCodedCalibration` (`bool`): use `HardCodedCalibration` flag
+* `uiRandomCalibrationPointGeneratorSeed` (`int`): seed for generating random
+  calibration points
 
 ### hardCodedCalibrator
-* **matrixFileName:** name of the matrix file
+* `matrixFileName` (`string`): path to the matrix saving file
 
 ### automaticCalibrator
-* **uiCalibrationPointCount:** number of calibration points
-* **uiCalibrationRotationCount:** number of calibration rotations
-* **uiMinimumValidPositionsAfterFilteringPercent:** minimum percentage of valid points per calibration position
-* **fMaximumFilterEuclideanDistancePointToAverage:** points that have a higher distance than this value from average are ignored at the filtering process
+* `uiCalibrationPointCount` (`int`): number of calibration points
+* `uiCalibrationRotationCount` (`int`): number of calibration rotations
+* `uiMinimumValidPositionsAfterFilteringPercent` (`int`): minimum percentage of
+  valid points per calibration position
+* `fMaximumFilterEuclideanDistancePointToAverage` (`float`): points that have a
+  higher distance than this value from average are ignored at the filtering
+  process
 
 ### recognition
-* **bUseManualRecognizer:** bool for enabling the ManualRecognizer
+* `bUseManualRecognizer` (`bool`): use `ManualRecognizer` flag
 
 ### colorBasedCircleRecognizer
-* **uiRecognitionAttemptCount:** number of recognition attempts
-* **iMorphSizeDilatePx:** 4
-* **iMorphSizeErodePx:** 8
-* **iGaussianBlurFilterWidthHalf:** 8
-* **iInvRatioAccuSize:** 2
-* **iMinCircleDistImageHeightPercent:** 50
-* **iCannyEdgeThreshold:** 100
-* **iHoughAccuThreshold:** 15
-* **iMinCircleRadiusImageHeightPercent:** 1
-* **iMaxCircleRadiusImageHeightPercent:** 25
-* **iMinHuePercent:** 11
-* **iMaxHuePercent:** 15
-* **iMinSatPercent:** 30
-* **iMinValPercent:** 40
+* `uiRecognitionAttemptCount` (`int`): number of recognition attempts
+* `iMorphSizeDilatePx` (`int`): 4
+* `iMorphSizeErodePx` (`int`): 8
+* `iGaussianBlurFilterWidthHalf` (`int`): 8
+* `iInvRatioAccuSize` (`int`): 2
+* `iMinCircleDistImageHeightPercent` (`int`): 50
+* `iCannyEdgeThreshold` (`int`): 100
+* `iHoughAccuThreshold` (`int`): 15
+* `iMinCircleRadiusImageHeightPercent` (`int`): 1
+* `iMaxCircleRadiusImageHeightPercent` (`int`): 25
+* `iMinHuePercent` (`int`): 11
+* `iMaxHuePercent` (`int`): 15
+* `iMinSatPercent` (`int`): 30
+* `iMinValPercent` (`int`): 40
 
 ### grasping 
-* **x,y,z-offset:** values to correct inaccuracy tendencies
+* `x,y,z-offset` (`int`): values to correct inaccuracy tendencies along the axes
+
