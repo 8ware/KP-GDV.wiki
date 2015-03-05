@@ -11,8 +11,7 @@ yet. To change a specific value update the `config.json` file found in the
 * `ShowGrid` (`bool`): Flag to indicate whether to show the grid initially.
 
 ### other
-* `bMinimalVisionOnly` (`bool`): if set to true, just the image of the kinect
-  is shown
+* `bMinimalVisionOnly` (`bool`): Flag to indicate whether to show just the image of the kinect
 
 ### mock
 * `bUseMockImplementation` (`bool`): flag indicating whether the mock
@@ -43,7 +42,7 @@ yet. To change a specific value update the `config.json` file found in the
 * `uiMinimumValidPositionsAfterFilteringPercent` (`int`): minimum percentage of
   valid points per calibration position
 * `fMaximumFilterEuclideanDistancePointToAverage` (`float`): points that have a
-  higher distance than this value from average are ignored at the filtering
+  higher distance than this value from average are ignored in the filtering
   process
 
 ### recognition
