@@ -29,40 +29,39 @@ yet. To change a specific value update the `config.json` file found in the
 * `initial fingerpos X, Y, Z` (`float`): finger position
 
 ### calibration
-* `bUseHardCodedCalibration` (`bool`): use `HardCodedCalibration` flag
-* `uiRandomCalibrationPointGeneratorSeed` (`int`): seed for generating random
+* `bUseHardCodedCalibration` (`bool`): Use `HardCodedCalibrator` flag if true, 
+  `AutomaticCalibrator` else
+* `uiRandomCalibrationPointGeneratorSeed` (`int`): Seed for generating random 
   calibration points
 
 ### hardCodedCalibrator
-* `matrixFileName` (`string`): path to the matrix saving file
+* `matrixFileName` (`string`): Path to the matrix json file
 
 ### automaticCalibrator
-* `uiCalibrationPointCount` (`int`): number of calibration points
-* `uiCalibrationRotationCount` (`int`): number of calibration rotations
+* `uiCalibrationPointCount` (`int`): Number of calibration point correspondences to successfully recognize to calculate the transformation matrix (The calibration process will proceed until the number is reached)
+* `uiCalibrationRotationCount` (`int`): Number of rotations done per calibration point. The angle of each rotation is 360°/(uiCalibrationRotationCount+1).
 * `uiMinimumValidPositionsAfterFilteringPercent` (`int`): minimum percentage of
   valid points per calibration position
-* `fMaximumFilterEuclideanDistancePointToAverage` (`float`): points that have a
-  higher distance than this value from average are ignored in the filtering
-  process
+* `fMaximumFilterEuclideanDistancePointToAverage` (`float`): Points that have a higher distance than this value from the current average recognized position are filtered out.
 
 ### recognition
-* `bUseManualRecognizer` (`bool`): use `ManualRecognizer` flag
+* `bUseManualRecognizer` (`bool`): Use `ManualRecognizer` flag
 
 ### colorBasedCircleRecognizer
-* `uiRecognitionAttemptCount` (`int`): number of recognition attempts
-* `iMorphSizeDilatePx` (`int`): 4
-* `iMorphSizeErodePx` (`int`): 8
-* `iGaussianBlurFilterWidthHalf` (`int`): 8
-* `iInvRatioAccuSize` (`int`): 2
-* `iMinCircleDistImageHeightPercent` (`int`): 50
-* `iCannyEdgeThreshold` (`int`): 100
-* `iHoughAccuThreshold` (`int`): 15
-* `iMinCircleRadiusImageHeightPercent` (`int`): 1
-* `iMaxCircleRadiusImageHeightPercent` (`int`): 25
-* `iMinHuePercent` (`int`): 11
-* `iMaxHuePercent` (`int`): 15
-* `iMinSatPercent` (`int`): 30
-* `iMinValPercent` (`int`): 40
+* `uiRecognitionAttemptCount` (`int`): Number of recognition attempts for each image.
+* `iMorphSizeDilatePx` (`int`): The dilation filter size in pixels.
+* `iMorphSizeErodePx` (`int`): The erosion filter size in pixels.
+* `iGaussianBlurFilterWidthHalf` (`int`): The gaussian blur filter half width in pixels.
+* `iInvRatioAccuSize` (`int`): Accumulation size is image_size/iInvRatioAccuSize
+* `iMinCircleDistImageHeightPercent` (`int`): The minimum distance between two recognized objects in the same image in percent of the images pixel height.
+* `iCannyEdgeThreshold` (`int`): The edge detection threshold.
+* `iHoughAccuThreshold` (`int`): The hough accumulation threshold.
+* `iMinCircleRadiusImageHeightPercent` (`int`): The minimum radius of recognized objects in percent of the images pixel height.
+* `iMaxCircleRadiusImageHeightPercent` (`int`): The maximum radius of recognized objects in percent of the images pixel height.
+* `iMinHuePercent` (`int`): The minimum of the hue range of the recognized object (linearized to 0-100).
+* `iMaxHuePercent` (`int`): The maximum of the hue range of the recognized object (linearized to 0-100).
+* `iMinSatPercent` (`int`): The minimum saturation of the recognized object (linearized to 0-100).
+* `iMinValPercent` (`int`): The minimum value of the recognized object (linearized to 0-100).
 
 ### grasping 
 * `x,y,z-offset` (`int`): values to correct inaccuracy tendencies along the axes
